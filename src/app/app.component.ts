@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { TimelineComponent } from './timeline/timeline.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  standalone: true,
+  imports: [TimelineComponent],
+  template: '<app-timeline />',
+  styles: [':host { display: block; }']
 })
-export class AppComponent {
-  title = 'naologic-app';
-}
+export class AppComponent {}

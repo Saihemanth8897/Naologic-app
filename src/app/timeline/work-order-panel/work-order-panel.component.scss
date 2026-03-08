@@ -1,0 +1,112 @@
+$primary: #5B47FB;
+$text-dark: #1A1A2E;
+$border: #E5E7EB;
+
+$status-open-text: #1976D2;
+$status-progress-text: #5C6BC0;
+$status-complete-text: #2E7D32;
+$status-blocked-text: #EF6C00;
+
+.panel-overlay {
+    inset: 0;
+    background: rgba(0, 0, 0, .3);
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+
+    &.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.slide-panel {
+    top: 0;
+    right: 0;
+    width: 591px;
+    height: 1024px;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, .08);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+    overflow-y: auto;
+
+    &.open {
+        transform: translateX(0);
+    }
+}
+
+.panel-form .form-control {
+    height: 42px;
+    border: 1.5px solid $border;
+    border-radius: 8px;
+    font-size: 14px;
+    color: $text-dark;
+    background-color: white !important;
+
+    &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, .1);
+    }
+
+    &::placeholder {
+        color: #a4aab2;
+    }
+}
+
+.btn-submit {
+    background: $primary;
+    border-color: $primary;
+
+    &:hover {
+        background: #4636d9;
+        box-shadow: 0 2px 8px rgba($primary, .3);
+    }
+
+    &:active {
+        transform: scale(.98);
+    }
+}
+
+.font-size-sm {
+    font-size: smaller;
+}
+
+.status-badge {
+    padding: 1px 25px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.wo-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+
+    &.badge-open {
+        background: rgba($status-open-text, .12);
+        color: $status-open-text;
+    }
+
+    &.badge-in-progress {
+        background: rgba($status-progress-text, .12);
+        color: $status-progress-text;
+    }
+
+    &.badge-complete {
+        background: rgba($status-complete-text, .12);
+        color: $status-complete-text;
+    }
+
+    &.badge-blocked {
+        background: rgba($status-blocked-text, .12);
+        color: $status-blocked-text;
+    }
+}
+
+@media (max-width: 768px) {
+    .slide-panel {
+        width: 100%;
+    }
+}

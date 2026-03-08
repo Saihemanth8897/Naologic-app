@@ -1,0 +1,97 @@
+
+<div class="panel-overlay position-fixed" [class.visible]="open" (click)="closePanel()"></div>
+
+<div class="slide-panel position-fixed bg-white d-flex flex-column" [class.open]="open">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="panel-form d-flex flex-column flex-grow-1 px-4 py-3"
+        style="gap:20px">
+        <div class="panel-header align-items-center justify-content-between pb-3 border-bottom">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h2 class="h5 font-weight-bold mb-0">
+                        Work Order Details
+                    </h2>
+                </div>
+                <div class="d-flex justify-content-end mt-auto" style="gap:8px">
+                    <button type="button" class="btn btn-outline-secondary font-weight-bold font-size-sm"
+                        (click)="closePanel()">Cancel</button>
+                    <button type="submit" class="btn btn-primary font-weight-bold btn-submit font-size-sm">
+                        {{ mode === 'create' ? 'Create' : 'Update' }}
+                    </button>
+                </div>
+            </div>
+            <small>Specify the dates, name and status for this order</small>
+        </div>
+
+        <div class="field d-flex flex-column">
+            <label for="woName" class="small font-weight-bold text-muted mb-1">Work Order Name</label>
+            <input id="woName" type="text" class="form-control" formControlName="name"
+                placeholder="Enter work order name" autocomplete="off" />
+            @if (form.get('name')!.invalid && form.get('name')!.touched) {
+            <span class="field-error text-danger small mt-1">Name is required</span>
+            }
+        </div>
+        <div class="field d-flex flex-column">
+            <label class="small font-weight-bold text-muted mb-1">Status</label>
+            <div class="status-select-wrapper">
+                <ng-select formControlName="status" [items]="statusOptions" bindValue="value" bindLabel="label"
+                    [clearable]="false" placeholder="Select status">
+                    <ng-template ng-label-tmp let-item="item">
+                        <span class="d-inline-flex align-items-center" style="gap:8px">
+                            <span class="status-badge" [class]="'wo-badge badge-' + item.value">{{ item.label }}</span>
+                        </span>
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                        <span class="d-inline-flex align-items-center" style="gap:8px">
+                            {{ item.label }}
+                        </span>
+                    </ng-template>
+                </ng-select>
+            </div>
+        </div>
+
+        <div class="" style="gap:16px">
+            <div class="field d-flex flex-column flex-fill">
+                <label for="woStart" class="small font-weight-bold text-muted mb-1">Start Date</label>
+                <div class="date-input-wrapper position-relative">
+                    <input id="woStart" class="form-control date-input" placeholder="Select date" readonly
+                        formControlName="startDate" ngbDatepicker #dpStart="ngbDatepicker"
+                        navigation="select"
+                        container="body"
+                        (click)="dpStart.toggle()" />
+                </div>
+                @if (form.get('startDate')!.invalid && form.get('startDate')!.touched) {
+                <span class="text-danger small mt-1">Required</span>
+                }
+            </div>
+
+            <div class="field mt-3 flex-column flex-fill">
+                <label for="woEnd" class="small font-weight-bold mb-1">End Date</label>
+                <div class="date-input-wrapper position-relative">
+                    <input id="woEnd" class="form-control date-input" placeholder="Select date" readonly
+                        formControlName="endDate" ngbDatepicker #dpEnd="ngbDatepicker"
+                        [disabled]="isStartDateEmpty"
+                        [minDate]="minEndDate!"
+                        navigation="select"
+                        container="body"
+                        (click)="!isStartDateEmpty && dpEnd.toggle()" />
+                </div>
+                @if (form.get('endDate')!.invalid && form.get('endDate')!.touched) {
+                <span class="text-danger small mt-1">Required</span>
+                }
+            </div>
+        </div>
+
+        @if (overlapError()) {
+        <div class="alert alert-danger d-flex align-items-center py-2 px-3 rounded small" style="gap:8px">
+           
+            This work order overlaps with an existing order on the same work center.
+        </div>
+        }
+        @if (dateError()) {
+        <div class="alert alert-danger d-flex align-items-center py-2 px-3 rounded small" style="gap:8px">
+           
+            End date must be after start date.
+        </div>
+        }
+    </form>
+</div>

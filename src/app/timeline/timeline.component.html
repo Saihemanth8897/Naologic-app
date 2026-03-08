@@ -1,0 +1,158 @@
+<div class="timeline-page px-4 py-3">
+    <div class="brand mb-3 user-select-none">
+        <span class="logo-bold text-uppercase font-weight-bold">NAO</span><span
+            class="logo-light text-uppercase font-weight-normal">LOGIC</span>
+    </div>
+
+    <h1 class="page-title h4 font-weight-bold mb-3">Work Orders</h1>
+
+    <div class="d-flex align-items-center mb-3" style="gap:12px">
+        <div class="timescale-control position-relative d-inline-flex align-items-center rounded-pill border bg-white"
+            (click)="$event.stopPropagation()">
+            <span class="ts-label small text-muted">Timescale</span>
+            <button class="ts-button btn btn-link btn-sm p-0 font-weight-bold text-decoration-none"
+                (click)="toggleTimescaleDropdown($event)">
+                {{ scaleLabel() }}
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            @if (timescaleMenuOpen()) {
+            <div class="ts-dropdown shadow rounded-lg border position-absolute bg-white"
+                style="top:calc(100% + 4px);left:0;min-width:120px;z-index:100">
+                @for (opt of scaleOptions; track opt.value) {
+                <button class="d-block w-100 text-left btn btn-sm border-0 rounded-0"
+                    [class.active]="currentScale() === opt.value" (click)="setScale(opt.value)">
+                    {{ opt.label }}
+                </button>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="timeline-wrapper d-flex overflow-hidden bg-white">
+
+        <div class="wc-column flex-shrink-0 bg-white">
+            <div class="wc-header d-flex align-items-center text-uppercase text-muted">Work Center</div>
+            @for (wc of workCenters(); track wc.docId) {
+            <div class="wc-cell d-flex align-items-center" [class.hovered]="hoveredRow() === wc.docId"
+                (mouseenter)="hoveredRow.set(wc.docId)" (mouseleave)="hoveredRow.set(null)">
+                {{ wc.data.name }}
+            </div>
+            }
+        </div>
+
+        <div class="timeline-scroll flex-fill" #timelineScroll>
+            <div class="timeline-content position-relative" [style.width.px]="totalWidth()">
+
+                <div class="tl-header d-flex">
+                    @for (col of columns(); track col.key) {
+                    <div class="tl-header-cell flex-shrink-0 d-flex flex-column align-items-center justify-content-center position-relative small text-muted"
+                        [style.width.px]="columnWidth()" [class.current]="isCurrentPeriod(col)">
+                        @if (isCurrentPeriod(col)) {
+                        <span class="current-badge">{{ currentPeriodLabel() }}</span>
+                        }
+                        <span class="col-label">{{ col.label }}</span>
+                    </div>
+                    }
+                </div>
+
+                @for (wc of workCenters(); track wc.docId) {
+                <div class="tl-row d-flex position-relative" [class.hovered]="hoveredRow() === wc.docId"
+                    (mouseenter)="hoveredRow.set(wc.docId)" (mouseleave)="hoveredRow.set(null); onRowMouseLeave()"
+                    (mousemove)="onRowMouseMove($event)" (click)="onRowClick($event, wc.docId)">
+
+                    @for (col of columns(); track col.key) {
+                    <div class="grid-cell flex-shrink-0 h-100" [style.width.px]="columnWidth()"
+                        [class.current]="isCurrentPeriod(col)">
+                    </div>
+                    }
+                    @for (wo of ordersByCenter().get(wc.docId) ?? []; track wo.docId) {
+                    <div class="wo-bar"
+                        [class]="'wo-bar position-absolute d-flex align-items-center text-nowrap status-' + wo.data.status"
+                        [style.left.px]="getBarLeft(wo)" [style.width.px]="getBarWidth(wo)"
+                        (click)="$event.stopPropagation()">
+
+                        <span class="wo-name font-weight-bold text-truncate">{{ wo.data.name }}</span>
+
+                        <span class="wo-badge"
+                            [class]="'wo-badge flex-shrink-0 font-weight-bold text-nowrap badge-' + wo.data.status">
+                            {{ statusLabel(wo.data.status) }}
+                        </span>
+
+                        <button
+                            class="wo-menu-btn flex-shrink-0 ml-auto d-flex align-items-center border-0 bg-transparent"
+                            [class.active]="openMenuId() === wo.docId" (click)="toggleOrderMenu($event, wo.docId)"
+                            aria-label="Order actions">
+                            <svg width="16" height="4" viewBox="0 0 16 4" fill="currentColor">
+                                <circle cx="2" cy="2" r="1.5" />
+                                <circle cx="8" cy="2" r="1.5" />
+                                <circle cx="14" cy="2" r="1.5" />
+                            </svg>
+                        </button>
+
+                        @if (openMenuId() === wo.docId) {
+                        <div class="wo-dropdown position-absolute bg-white border shadow rounded-lg"
+                            (click)="$event.stopPropagation()">
+                            <button
+                                class="dropdown-item d-flex align-items-center w-100 border-0 bg-transparent text-left"
+                                (click)="editOrder(wo)">
+                                <svg class="flex-shrink-0 mr-2 text-muted" width="14" height="14" viewBox="0 0 14 14"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M10.08 1.92a1.88 1.88 0 0 1 2.66 2.66L4.95 12.37l-3.62.91.91-3.62L10.08 1.92z" />
+                                </svg>
+                                Edit
+                            </button>
+                            <div class="dropdown-divider my-1"></div>
+                            <button
+                                class="dropdown-item danger d-flex align-items-center w-100 border-0 bg-transparent text-left text-danger"
+                                (click)="deleteOrder(wo.docId)">
+                                <svg class="flex-shrink-0 mr-2" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M1.75 3.5h10.5M4.67 3.5V2.33a1.17 1.17 0 0 1 1.16-1.16h2.34a1.17 1.17 0 0 1 1.16 1.16V3.5m1.75 0v8.17a1.17 1.17 0 0 1-1.16 1.16H4.08a1.17 1.17 0 0 1-1.16-1.16V3.5h8.16zM5.83 6.42v3.5M8.17 6.42v3.5" />
+                                </svg>
+                                Delete
+                            </button>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+                }
+
+                @for (i of [1, 2, 3, 4]; track i) {
+                <div class="tl-row d-flex position-relative empty-row">
+                    @for (col of columns(); track col.key) {
+                    <div class="grid-cell flex-shrink-0 h-100" [style.width.px]="columnWidth()"
+                        [class.current]="isCurrentPeriod(col)">
+                    </div>
+                    }
+                </div>
+                }
+                <div class="today-line position-absolute" [style.left.px]="todayPos()"></div>
+            </div>
+        </div>
+    </div>
+    <app-work-order-panel
+        [open]="panelOpen()"
+        [mode]="panelMode()"
+        [formData]="panelFormData()"
+        [workCenterId]="selectedWorkCenterId()"
+        [editingOrderId]="editingOrderId()"
+        [existingOrders]="workOrders()"
+        (closed)="closePanel()"
+        (saved)="onPanelSave($event)">
+    </app-work-order-panel>
+    @if (hoverTooltip().visible) {
+    <div class="add-tooltip" [style.left.px]="hoverTooltip().x + 12" [style.top.px]="hoverTooltip().y - 32">
+        Click to add dates
+    </div>
+    }
+</div>

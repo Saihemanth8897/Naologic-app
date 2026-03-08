@@ -1,0 +1,383 @@
+
+$primary: #5B47FB;
+$primary-light: #E8E5FF;
+$text-dark: #1A1A2E;
+$text-muted: #6B7280;
+$border: #E5E7EB;
+$bg-page: #FFFFFF;
+$bg-body: #F5F6F8;
+$bg-gray: #F9FAFB;
+$bg-current: #FFFDE7;
+$badge-current-bg: #E8F5E9;
+$badge-current-text: #2E7D32;
+$row-hover: #F5F3FF;
+$danger: #D32F2F;
+$status-open-bg: #E3F2FD;
+$status-open-text: #1976D2;
+$status-open-border: #90CAF9;
+$status-progress-bg: #E8EAF6;
+$status-progress-text: #5C6BC0;
+$status-progress-border: #9FA8DA;
+$status-complete-bg: #E8F5E9;
+$status-complete-text: #2E7D32;
+$status-complete-border: #A5D6A7;
+$status-blocked-bg: #FFF3E0;
+$status-blocked-text: #EF6C00;
+$status-blocked-border: #FFCC80;
+
+:host {
+    display: block;
+    font-family: 'Circular-Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: $text-dark;
+    background: $bg-body;
+    min-height: 100vh;
+}
+.brand .logo-bold,
+.brand .logo-light {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: $primary;
+}
+
+.timescale-control {
+    gap: 6px;
+    padding: 6px 14px;
+
+    .ts-button {
+        gap: 4px;
+        font-size: 12px;
+        color: $primary;
+
+        svg {
+            transition: transform .2s;
+        }
+    }
+
+    .ts-dropdown button {
+        font-size: 12px;
+        cursor: pointer;
+        transition: background .15s;
+
+        &:hover {
+            background: $bg-gray;
+        }
+
+        &.active {
+            color: $primary;
+            font-weight: 600;
+        }
+    }
+}
+
+.today-btn {
+    border-color: $primary;
+    color: $primary;
+    font-size: 12px;
+
+    &:hover {
+        background: $primary;
+        color: #fff;
+        border-color: $primary;
+    }
+}
+
+.timeline-wrapper {
+    border: 1px solid $border;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+    min-height: calc(100vh - 200px);
+}
+
+.wc-column {
+    width: 280px;
+    border-right: 1px solid $border;
+    z-index: 10;
+}
+
+.wc-header {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    background: $bg-gray;
+    border-bottom: 1px solid $border;
+}
+
+.wc-cell {
+    height: 56px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-dark;
+    border-bottom: 1px solid $border;
+    transition: background .15s;
+
+    &.hovered {
+        background: $row-hover;
+    }
+
+    &.empty {
+        min-height: 56px;
+    }
+}
+
+.timeline-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $bg-gray;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #c9cdd1;
+        border-radius: 4px;
+    }
+}
+
+.tl-header {
+    height: 48px;
+    background: $bg-gray;
+    border-bottom: 1px solid $border;
+}
+
+.tl-header-cell {
+    border-right: 1px solid $border;
+
+    &.current {
+        background: $bg-current;
+    }
+
+    .current-badge {
+        position: absolute;
+        top: 4px;
+        font-size: 9px;
+        font-weight: 600;
+        color: $badge-current-text;
+        background: $badge-current-bg;
+        padding: 1px 6px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+
+    .col-label {
+        font-weight: 500;
+        letter-spacing: .3px;
+    }
+}
+
+.tl-row {
+    height: 56px;
+    cursor: pointer;
+    transition: background .15s;
+    background: #f7f9fc;
+
+    &.hovered {
+        background: $row-hover;
+
+        .grid-cell.current {
+            background: rgba(255, 253, 231, .6);
+        }
+    }
+
+    &.empty-row {
+        cursor: default;
+    }
+}
+
+.grid-cell {
+    pointer-events: none;
+
+    &.current {
+        background: $bg-current;
+    }
+}
+
+.wo-bar {
+    top: 10px;
+    height: 36px;
+    border-radius: 6px;
+    gap: 8px;
+    padding: 0 10px;
+    cursor: default;
+    z-index: 5;
+    transition: box-shadow .15s, transform .1s;
+    overflow: visible;
+    border: 1.5px solid transparent;
+
+    &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+        z-index: 6;
+
+        .wo-menu-btn {
+            opacity: 1;
+        }
+    }
+
+    &:has(.wo-dropdown) {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+        z-index: 20;
+
+        .wo-menu-btn {
+            opacity: 1;
+        }
+    }
+
+    &.status-open {
+        background: $status-open-bg;
+        border-color: $status-open-border;
+        color: $status-open-text;
+    }
+
+    &.status-in-progress {
+        background: $status-progress-bg;
+        border-color: $status-progress-border;
+        color: $status-progress-text;
+    }
+
+    &.status-complete {
+        background: $status-complete-bg;
+        border-color: $status-complete-border;
+        color: $status-complete-text;
+    }
+
+    &.status-blocked {
+        background: $status-blocked-bg;
+        border-color: $status-blocked-border;
+        color: $status-blocked-text;
+    }
+}
+
+.wo-name {
+    font-size: 12px;
+}
+
+.wo-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+
+    &.badge-open {
+        background: rgba($status-open-text, .12);
+        color: $status-open-text;
+    }
+
+    &.badge-in-progress {
+        background: rgba($status-progress-text, .12);
+        color: $status-progress-text;
+    }
+
+    &.badge-complete {
+        background: rgba($status-complete-text, .12);
+        color: $status-complete-text;
+    }
+
+    &.badge-blocked {
+        background: rgba($status-blocked-text, .12);
+        color: $status-blocked-text;
+    }
+}
+
+.wo-menu-btn {
+    opacity: 0;
+    cursor: pointer;
+    color: inherit;
+    padding: 4px;
+    border-radius: 4px;
+    transition: opacity .15s, background .15s;
+
+    &:hover {
+        background: rgba(0, 0, 0, .08);
+    }
+
+    &.active {
+        opacity: 1;
+        background: rgba(0, 0, 0, .06);
+    }
+}
+
+.wo-dropdown {
+    top: calc(100% + 4px);
+    right: 8px;
+    min-width: 140px;
+    z-index: 50;
+    padding: 4px 0;
+    animation: dropdownFadeIn .12s ease-out;
+
+    .dropdown-item {
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition: background .15s;
+
+        &:hover {
+            background: $bg-gray;
+        }
+
+        &.danger:hover {
+            background: #FEF2F2;
+        }
+    }
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.today-line {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: $primary;
+    z-index: 8;
+    pointer-events: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -4px;
+        width: 10px;
+        height: 10px;
+        background: $primary;
+        border-radius: 50%;
+    }
+}
+
+
+.add-tooltip {
+    position: fixed;
+    padding: 5px 10px;
+    background: $text-dark;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 4px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+@media (max-width: 768px) {
+    .timeline-page {
+        padding: 16px 20px;
+    }
+
+    .wc-column {
+        width: 180px;
+    }
+}

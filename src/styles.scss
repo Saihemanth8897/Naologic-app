@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Circular-Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F9FAFB;
+}
+
+ngb-datepicker {
+  font-family: 'Circular-Std', sans-serif !important;
+  border-radius: 10px !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04) !important;
+  padding: 4px !important;
+}
+
+ngb-datepicker .ngb-dp-weekday {
+  font-weight: 600;
+  color: #6B7280;
+  font-size: 11px;
+}
+
+ngb-datepicker .btn-light {
+  border-radius: 8px;
+}
+
+ngb-datepicker [ngbDatepickerDayView].btn-light.bg-primary {
+  background: #5B47FB !important;
+  border-radius: 8px;
+}
